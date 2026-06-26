@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>黄金价格预测仪表盘</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --panel: rgba(22, 24, 31, .88);
+      --panel-2: #11131a;
+      --line: rgba(255, 255, 255, .085);
+      --text: #f4f2ed;
+      --muted: #a6a5a2;
+      --gold: #e7b84b;
+      --gold-soft: #f8d986;
+      --green: #56c596;
+      --red: #f17878;
+      --amber: #f1b85a;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% -5%, rgba(231, 184, 75, .14), transparent 30rem),
+        radial-gradient(circle at -10% 70%, rgba(92, 99, 126, .12), transparent 32rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 46px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 24px; }
+    .eyebrow { color: var(--gold-soft); font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 8px 0 9px; font-size: clamp(30px, 5vw, 50px); line-height: 1.05; letter-spacing: -.045em; }
+    .subtitle { margin: 0; color: var(--muted); line-height: 1.6; }
+    .status { display: flex; align-items: center; gap: 9px; white-space: nowrap; color: #d7d4cc; font-size: 13px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.025); }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px var(--green); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 13px; }
+    .card { border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, rgba(255,255,255,.038), rgba(255,255,255,.018)); box-shadow: var(--shadow); }
+    .metric { min-height: 132px; padding: 20px; }
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .metric-value { margin-top: 14px; font-size: clamp(24px, 3vw, 33px); font-weight: 760; letter-spacing: -.035em; }
+    .metric-value.gold { color: var(--gold-soft); }
+    .metric-foot { margin-top: 9px; display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+    .up { color: var(--green); } .down { color: var(--red); }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, .75fr); gap: 13px; }
+    .chart-card { padding: 22px; min-height: 470px; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+    h2 { font-size: 18px; margin: 0 0 6px; letter-spacing: -.02em; }
+    .small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .legend { display: flex; gap: 15px; color: var(--muted); font-size: 11px; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .legend i { display: inline-block; width: 16px; height: 3px; border-radius: 4px; background: var(--gold); }
+    .legend .forecast i { background: transparent; border-top: 2px dashed #a3a8b8; }
+    .chart-wrap { position: relative; height: 330px; margin-top: 6px; }
+    #trendChart { width: 100%; height: 100%; overflow: visible; }
+    .tooltip { position: absolute; pointer-events: none; opacity: 0; transform: translate(-50%, -115%); padding: 8px 10px; color: #111; background: #f4d37c; border-radius: 8px; font-size: 11px; font-weight: 700; transition: opacity .15s; white-space: nowrap; z-index: 3; }
+    .range-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .range { padding: 14px; background: rgba(255,255,255,.025); border: 1px solid var(--line); border-radius: 13px; }
+    .range strong { display: block; color: var(--gold-soft); margin-top: 6px; font-size: 18px; }
+    .side { display: grid; gap: 13px; align-content: start; }
+    .side-card { padding: 21px; }
+    .stance { display: flex; gap: 14px; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .stance-ring { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; color: #111; font-weight: 850; font-size: 13px; background: conic-gradient(var(--gold) 0 72%, #292b33 72%); position: relative; }
+    .stance-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--gold-soft); }
+    .stance-ring span { position: relative; }
+    .stance-copy strong { display: block; font-size: 22px; margin-bottom: 4px; }
+    .scenario { margin-top: 17px; }
+    .scenario-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 7px; }
+    .bar { height: 7px; border-radius: 10px; background: #292b33; overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: inherit; }
+    .factors { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+    .factors li { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; font-size: 13px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .factor-label { color: #d9d7d1; }
+    .factor-impact { color: var(--muted); font-size: 12px; }
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 13px; }
+    .bottom-card { padding: 22px; }
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 16px; }
+    .level-block { padding: 14px 15px; background: rgba(255,255,255,.025); border-radius: 13px; border: 1px solid var(--line); }
+    .level-block span { color: var(--muted); font-size: 12px; }
+    .level-block strong { display: block; margin-top: 7px; font-size: 17px; }
+    .watchlist { margin: 14px 0 0; padding-left: 19px; color: #d9d7d1; }
+    .watchlist li { margin: 9px 0; padding-left: 5px; line-height: 1.45; font-size: 13px; }
+    .conclusion { margin-top: 13px; padding: 22px 24px; display: flex; align-items: center; gap: 18px; border-color: rgba(231,184,75,.18); }
+    .conclusion .mark { width: 4px; align-self: stretch; min-height: 54px; border-radius: 4px; background: linear-gradient(var(--gold-soft), #9b6d12); }
+    .conclusion p { margin: 3px 0 0; color: #d7d4cc; line-height: 1.65; }
+    footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 17px; color: #777a82; font-size: 11px; line-height: 1.6; }
+    footer a { color: #9f9d97; text-decoration: none; border-bottom: 1px solid #44464d; }
+    @media (max-width: 900px) { .metrics { grid-template-columns: 1fr 1fr; } .main-grid, .bottom-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .shell { width: min(100% - 20px, 1180px); padding-top: 20px; } header { display: block; } .status { width: fit-content; margin-top: 16px; } .metrics { grid-template-columns: 1fr; } .metric { min-height: 112px; } .card-head { display: block; } .legend { margin-top: 11px; } .range-row, .levels { grid-template-columns: 1fr; } footer { display: block; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">Daily Gold Outlook</div>
+        <h1>黄金价格预测</h1>
+        <p class="subtitle"><span id="reportDate"></span> · 数据截至 <span id="dataAsOf"></span></p>
+      </div>
+      <div class="status">每日 14:00 自动更新</div>
+    </header>
+
+    <section class="metrics" id="metrics"></section>
+
+    <section class="main-grid">
+      <article class="card chart-card">
+        <div class="card-head">
+          <div><h2>现货黄金走势与预测</h2><div class="small">美元 / 盎司 · 历史收盘与基准预测中枢</div></div>
+          <div class="legend"><span><i></i>历史</span><span class="forecast"><i></i>预测</span></div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="trendChart" role="img" aria-label="黄金价格走势折线图"></svg>
+          <div class="tooltip" id="tooltip"></div>
+        </div>
+        <div class="range-row">
+          <div class="range"><div class="small">短期核心区间 · 1–2 周</div><strong id="shortRange"></strong></div>
+          <div class="range"><div class="small">中期核心区间 · 1–3 月</div><strong id="midRange"></strong></div>
+        </div>
+      </article>
+
+      <aside class="side">
+        <article class="card side-card">
+          <div class="stance">
+            <div class="stance-ring"><span id="confidence"></span></div>
+            <div class="stance-copy"><div class="small">当前基准判断</div><strong id="stance"></strong><div class="small" id="stanceNote"></div></div>
+          </div>
+          <div id="scenarios"></div>
+        </article>
+        <article class="card side-card">
+          <h2>核心驱动</h2>
+          <ul class="factors" id="factors"></ul>
+        </article>
+      </aside>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="card bottom-card">
+        <h2>关键技术位</h2>
+        <div class="small">用于观察价格反应，不等同于交易指令</div>
+        <div class="levels">
+          <div class="level-block"><span>支撑区域</span><strong id="support"></strong></div>
+          <div class="level-block"><span>阻力区域</span><strong id="resistance"></strong></div>
+        </div>
+      </article>
+      <article class="card bottom-card">
+        <h2>未来一周关注</h2>
+        <ol class="watchlist" id="watchlist"></ol>
+      </article>
+    </section>
+
+    <section class="card conclusion">
+      <div class="mark"></div>
+      <div><h2>核心结论</h2><p id="conclusion"></p></div>
+    </section>
+
+    <footer>
+      <div>本页面由每日金价预测自动化更新，仅供研究参考，不构成投资建议。</div>
+      <div>数据参考：<a href="https://www.lbma.org.uk/prices-and-data" target="_blank" rel="noreferrer">LBMA</a> · <a href="https://www.sge.com.cn/sjzx/mrhqsj" target="_blank" rel="noreferrer">上海金交所</a> · <a href="https://www.gold.org/goldhub" target="_blank" rel="noreferrer">世界黄金协会</a></div>
+    </footer>
+  </main>
+
+  <script>
+    // DAILY_DATA_START — 每日自动化只需更新此对象及必要的来源说明。
+    const dashboardData = {
+      reportDate: "2026年6月26日（周五）",
+      dataAsOf: "2026年6月26日 23:24（北京时间；现货/期货/上金所延时行情与 Fed Rate Monitor 同步核验）",
+      metrics: [
+        { label: "国际现货黄金", value: "4,083.10", unit: "USD/oz", change: "+1.80% vs 早先报告", tone: "up", gold: true },
+        { label: "上海金交所 AU99.99", value: "887.00", unit: "CNY/g", change: "+1.19% vs 早先报告", tone: "up" },
+        { label: "COMEX 黄金期货", value: "4,097.51", unit: "USD/oz", change: "+1.23% vs 前收", tone: "up" },
+        { label: "美元 / 人民币", value: "6.7982", unit: "USD/CNY", change: "6/26 最新", tone: "flat" }
+      ],
+      trend: [
+        { label: "6/18", value: 4245.9, type: "actual" },
+        { label: "6/19", value: 4245.9, type: "actual" },
+        { label: "6/22", value: 4202.7, type: "actual" },
+        { label: "6/23", value: 4149.4, type: "actual" },
+        { label: "6/24", value: 4008.8, type: "actual" },
+        { label: "6/25", value: 3996.9, type: "actual" },
+        { label: "6/26", value: 4097.51, type: "actual" },
+        { label: "1周", value: 4075, low: 4000, high: 4150, type: "forecast" },
+        { label: "2周", value: 4100, low: 3850, high: 4280, type: "forecast" },
+        { label: "1月", value: 4100, low: 3700, high: 4300, type: "forecast" },
+        { label: "3月", value: 4200, low: 3400, high: 4800, type: "forecast" }
+      ],
+      shortRange: "4,000–4,150 USD/oz",
+      midRange: "3,700–4,300 USD/oz",
+      confidence: "45%",
+      stance: "震荡上沿",
+      stanceNote: "4,000 美元支撑重新有效，正在测试 4,100–4,108 第一阻力",
+      scenarios: [
+        { name: "震荡上沿", probability: 45, color: "#e7b84b" },
+        { name: "再度下探", probability: 25, color: "#f17878" },
+        { name: "修复延伸", probability: 30, color: "#56c596" }
+      ],
+      factors: [
+        { label: "5月 PCE 同比 4.1% / 核心 3.4%", impact: "利率偏空", color: "#f17878" },
+        { label: "7月维持利率71.2% / 9月加息约63%", impact: "压制中期", color: "#f17878" },
+        { label: "DXY 101.23 / 10Y 约 4.367%", impact: "仍偏利空", color: "#f17878" },
+        { label: "Q1 央行净购金约 244 吨", impact: "中长期利多", color: "#56c596" },
+        { label: "周五反弹但本周仍跌约3%", impact: "修复未确认", color: "#e7b84b" }
+      ],
+      support: "4,000–3,980 / 3,945–3,900 / 3,850–3,750",
+      resistance: "4,100–4,108 / 4,150–4,200 / 4,250–4,300",
+      watchlist: ["美国就业数据与初请失业金", "DXY 是否突破 101.80、10年期收益率变化", "7月维持利率概率是否仍高于70%", "CFTC 持仓与黄金 ETF 流向", "中东局势、油价及避险需求", "上金所溢价与 USD/CNY", "技术位：4,100 能否突破、4,150 能否站稳"],
+      conclusion: "周五反弹使 4,000 美元支撑重新有效，但 4,100–4,150 未有效突破前，仍按震荡修复而非趋势反转处理。基准情景为 4,000–4,150 美元区间震荡；分批决策，避免把概率情景当作确定结果。"
+    };
+    // DAILY_DATA_END
+
+    const $ = (selector) => document.querySelector(selector);
+    $("#reportDate").textContent = dashboardData.reportDate;
+    $("#dataAsOf").textContent = dashboardData.dataAsOf;
+    $("#metrics").innerHTML = dashboardData.metrics.map(m => `
+      <article class="card metric">
+        <div class="metric-label">${m.label}</div>
+        <div class="metric-value ${m.gold ? "gold" : ""}">${m.value}</div>
+        <div class="metric-foot"><span>${m.unit}</span><span class="${m.tone}">${m.change}</span></div>
+      </article>`).join("");
+    $("#shortRange").textContent = dashboardData.shortRange;
+    $("#midRange").textContent = dashboardData.midRange;
+    $("#confidence").textContent = dashboardData.confidence;
+    $("#stance").textContent = dashboardData.stance;
+    $("#stanceNote").textContent = dashboardData.stanceNote;
+    $("#scenarios").innerHTML = dashboardData.scenarios.map(s => `
+      <div class="scenario"><div class="scenario-line"><span>${s.name}</span><strong>${s.probability}%</strong></div>
+      <div class="bar"><span style="width:${s.probability}%;background:${s.color}"></span></div></div>`).join("");
+    $("#factors").innerHTML = dashboardData.factors.map(f => `<li><i class="dot" style="background:${f.color}"></i><span class="factor-label">${f.label}</span><span class="factor-impact">${f.impact}</span></li>`).join("");
+    $("#support").textContent = dashboardData.support;
+    $("#resistance").textContent = dashboardData.resistance;
+    $("#watchlist").innerHTML = dashboardData.watchlist.map(w => `<li>${w}</li>`).join("");
+    $("#conclusion").textContent = dashboardData.conclusion;
+
+    function drawChart() {
+      const svg = $("#trendChart");
+      const wrap = svg.parentElement;
+      const width = Math.max(620, wrap.clientWidth);
+      const height = wrap.clientHeight;
+      const pad = { top: 24, right: 18, bottom: 38, left: 48 };
+      const points = dashboardData.trend;
+      const bounds = points.flatMap(p => [p.low ?? p.value, p.high ?? p.value]);
+      const rawMin = Math.min(...bounds), rawMax = Math.max(...bounds);
+      const min = Math.floor((rawMin - 80) / 100) * 100, max = Math.ceil((rawMax + 80) / 100) * 100;
+      const x = i => pad.left + i * (width - pad.left - pad.right) / (points.length - 1);
+      const y = v => pad.top + (max - v) * (height - pad.top - pad.bottom) / (max - min);
+      const actualEnd = points.findIndex(p => p.type === "forecast") - 1;
+      const line = (arr) => arr.map((p, i) => `${i ? "L" : "M"}${x(p.index).toFixed(1)},${y(p.value).toFixed(1)}`).join(" ");
+      const actual = points.slice(0, actualEnd + 1).map((p, index) => ({...p, index}));
+      const forecast = points.slice(actualEnd).map((p, j) => ({...p, index: actualEnd + j}));
+      const forecastOnly = points.slice(actualEnd + 1);
+      const bandTop = forecastOnly.map((p, j) => `${j ? "L" : "M"}${x(actualEnd + 1 + j)},${y(p.high)}`).join(" ");
+      const bandBottom = [...forecastOnly].reverse().map((p, j) => `L${x(points.length - 1 - j)},${y(p.low)}`).join(" ");
+      let html = `<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b84b" stop-opacity=".28"/><stop offset="1" stop-color="#e7b84b" stop-opacity="0"/></linearGradient><linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3a8b8" stop-opacity=".06"/><stop offset="1" stop-color="#a3a8b8" stop-opacity=".16"/></linearGradient></defs>`;
+      for (let i = 0; i <= 4; i++) {
+        const val = min + (max - min) * i / 4, yy = y(val);
+        html += `<line x1="${pad.left}" y1="${yy}" x2="${width-pad.right}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${pad.left-9}" y="${yy+4}" text-anchor="end" fill="#747780" font-size="10">${Math.round(val).toLocaleString()}</text>`;
+      }
+      const areaPath = `${line(actual)} L${x(actualEnd)},${y(min)} L${x(0)},${y(min)} Z`;
+      html += `<path d="${areaPath}" fill="url(#area)"/><path d="${bandTop} ${bandBottom} Z" fill="url(#band)"/><line x1="${x(actualEnd)+18}" y1="${pad.top}" x2="${x(actualEnd)+18}" y2="${height-pad.bottom}" stroke="rgba(255,255,255,.13)" stroke-dasharray="3 5"/><text x="${x(actualEnd)+26}" y="${pad.top+10}" fill="#777b86" font-size="10">预测区间</text>`;
+      html += `<path d="${line(actual)}" fill="none" stroke="#e7b84b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="${line(forecast)}" fill="none" stroke="#a3a8b8" stroke-width="2.2" stroke-dasharray="7 7" stroke-linecap="round"/>`;
+      points.forEach((p, i) => {
+        html += `<text x="${x(i)}" y="${height-13}" text-anchor="middle" fill="#747780" font-size="10">${p.label}</text><circle class="chart-point" data-index="${i}" cx="${x(i)}" cy="${y(p.value)}" r="${i === actualEnd ? 5 : 3.5}" fill="${p.type === "actual" ? "#f5d476" : "#a3a8b8"}" stroke="#14161d" stroke-width="2"/>`;
+      });
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = html;
+      svg.querySelectorAll(".chart-point").forEach(node => {
+        node.addEventListener("mouseenter", () => {
+          const p = points[Number(node.dataset.index)];
+          const tip = $("#tooltip");
+          tip.textContent = `${p.label} · ${p.value.toLocaleString()} USD/oz`;
+          tip.style.left = `${Number(node.getAttribute("cx")) / width * 100}%`;
+          tip.style.top = `${Number(node.getAttribute("cy")) / height * 100}%`;
+          tip.style.opacity = 1;
+        });
+        node.addEventListener("mouseleave", () => $("#tooltip").style.opacity = 0);
+      });
+    }
+    drawChart();
+    addEventListener("resize", drawChart, { passive: true });
+  </script>
+</body>
+</html>
