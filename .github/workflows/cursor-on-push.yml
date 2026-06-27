@@ -1,0 +1,45 @@
+# 代码 push 到 main 时，调用 Cursor Automations Webhook 触发同步任务。
+#
+# 使用前在 GitHub 仓库 Settings → Secrets and variables → Actions 添加：
+#   CURSOR_WEBHOOK_URL  — Automations 保存并启用后，在 Webhook 卡片里复制的 Endpoint
+#   CURSOR_WEBHOOK_AUTH — （若 Cursor 提供了 Authorization header）可选
+#
+# Automations 触发器请选择：Webhook → Webhook Triggered
+
+name: Cursor sync on push
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  trigger-cursor:
+    runs-on: ubuntu-latest
+    if: >-
+      !startsWith(github.event.head_commit.message, 'report:') &&
+      !startsWith(github.event.head_commit.message, 'sync:')
+    steps:
+      - name: Call Cursor webhook
+        env:
+          WEBHOOK_URL: ${{ secrets.CURSOR_WEBHOOK_URL }}
+          WEBHOOK_AUTH: ${{ secrets.CURSOR_WEBHOOK_AUTH }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "跳过：未配置 CURSOR_WEBHOOK_URL secret"
+            exit 0
+          fi
+          payload=$(jq -n \
+            --arg repo "${{ github.repository }}" \
+            --arg ref "${{ github.ref }}" \
+            --arg sha "${{ github.sha }}" \
+            --arg msg "${{ github.event.head_commit.message }}" \
+            '{repository:$repo, ref:$ref, sha:$sha, message:$msg}')
+          auth_args=()
+          if [ -n "$WEBHOOK_AUTH" ]; then
+            auth_args=(-H "Authorization: $WEBHOOK_AUTH")
+          fi
+          curl -fsS -X POST "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            "${auth_args[@]}" \
+            -d "$payload"
