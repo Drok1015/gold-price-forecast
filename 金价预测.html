@@ -91,7 +91,20 @@
     .conclusion p { margin: 3px 0 0; color: #d7d4cc; line-height: 1.65; }
     footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 17px; color: #777a82; font-size: 11px; line-height: 1.6; }
     footer a { color: #9f9d97; text-decoration: none; border-bottom: 1px solid #44464d; }
-    @media (max-width: 900px) { .metrics { grid-template-columns: 1fr 1fr; } .main-grid, .bottom-grid { grid-template-columns: 1fr; } }
+    /* 跨资产资金流向卡片 */
+    .cross-assets { margin-top: 13px; padding: 22px; }
+    .cross-intro { margin: 4px 0 14px; }
+    .cross-grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+    .cross-row { display: grid; grid-template-columns: 1.2fr 0.9fr 1.1fr 1.6fr; align-items: center; gap: 12px; padding: 13px 15px; background: var(--panel-2); }
+    .cross-name { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #e0ded8; }
+    .cross-name i { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+    .cross-value { font-size: 13px; font-weight: 700; color: #e8e6e0; }
+    .cross-change { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 650; }
+    .cross-change .arrow { font-size: 11px; }
+    .cross-impact { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .cross-impact b { font-weight: 700; }
+    .cross-note { margin-top: 12px; }
+    @media (max-width: 900px) { .metrics { grid-template-columns: 1fr 1fr; } .main-grid, .bottom-grid { grid-template-columns: 1fr; } .cross-row { grid-template-columns: 1fr 1fr; } .cross-impact { grid-column: 1 / -1; } }
     @media (max-width: 560px) { .shell { width: min(100% - 20px, 1180px); padding-top: 20px; } header { display: block; } .status { width: fit-content; margin-top: 16px; } .metrics { grid-template-columns: 1fr; } .metric { min-height: 112px; } .card-head { display: block; } .legend { margin-top: 11px; } .range-row, .levels { grid-template-columns: 1fr; } footer { display: block; } }
   </style>
 </head>
@@ -139,6 +152,15 @@
       </aside>
     </section>
 
+    <section class="card cross-assets">
+      <div class="card-head">
+        <div><h2>跨资产资金流向 · 黄金下跌时资金去哪了</h2><div class="small">金价下行的真实驱动：追踪资金在美元、美债、加密、原油、ETF 间的再配置</div></div>
+      </div>
+      <div class="cross-intro small" id="crossIntro"></div>
+      <div class="cross-grid" id="crossGrid"></div>
+      <div class="cross-note small" id="crossNote"></div>
+    </section>
+
     <section class="bottom-grid">
       <article class="card bottom-card">
         <h2>关键技术位</h2>
@@ -168,13 +190,13 @@
   <script>
     // DAILY_DATA_START — 每日自动化只需更新此对象及必要的来源说明。
     const dashboardData = {
-      reportDate: "2026年6月26日（周五）",
-      dataAsOf: "2026年6月26日 23:24（北京时间；现货/期货/上金所延时行情与 Fed Rate Monitor 同步核验）",
+      reportDate: "2026年6月27日（周六）",
+      dataAsOf: "2026年6月27日 09:30（北京时间；周六休市，价格截至最近交易日 6月26日收盘/结算；现货=Trading Economics 4,067.83，COMEX=GCM26 结算 4,078.70，上金所=上海金午盘 880.71，USD/CNY 多源交叉约 6.7982，DXY 约 101.35，10Y 约 4.371%）",
       metrics: [
-        { label: "国际现货黄金", value: "4,083.10", unit: "USD/oz", change: "+1.80% vs 早先报告", tone: "up", gold: true },
-        { label: "上海金交所 AU99.99", value: "887.00", unit: "CNY/g", change: "+1.19% vs 早先报告", tone: "up" },
-        { label: "COMEX 黄金期货", value: "4,097.51", unit: "USD/oz", change: "+1.23% vs 前收", tone: "up" },
-        { label: "美元 / 人民币", value: "6.7982", unit: "USD/CNY", change: "6/26 最新", tone: "flat" }
+        { label: "国际现货黄金", value: "4,067.83", unit: "USD/oz", change: "6/26 收 +1.01%", tone: "up", gold: true },
+        { label: "上海金交所 AU99.99", value: "880.71", unit: "CNY/g", change: "6/26 上海金午盘基准价", tone: "up" },
+        { label: "COMEX 黄金期货", value: "4,078.70", unit: "USD/oz", change: "6/26 GCM26 结算 +1.2%", tone: "up" },
+        { label: "美元 / 人民币", value: "6.7982", unit: "USD/CNY", change: "6/26 多源交叉", tone: "flat" }
       ],
       trend: [
         { label: "6/18", value: 4245.9, type: "actual" },
@@ -183,7 +205,7 @@
         { label: "6/23", value: 4149.4, type: "actual" },
         { label: "6/24", value: 4008.8, type: "actual" },
         { label: "6/25", value: 3996.9, type: "actual" },
-        { label: "6/26", value: 4097.51, type: "actual" },
+        { label: "6/26", value: 4078.7, type: "actual" },
         { label: "1周", value: 4075, low: 4000, high: 4150, type: "forecast" },
         { label: "2周", value: 4100, low: 3850, high: 4280, type: "forecast" },
         { label: "1月", value: 4100, low: 3700, high: 4300, type: "forecast" },
@@ -193,7 +215,7 @@
       midRange: "3,700–4,300 USD/oz",
       confidence: "45%",
       stance: "震荡上沿",
-      stanceNote: "4,000 美元支撑重新有效，正在测试 4,100–4,108 第一阻力",
+      stanceNote: "本周连续第四周下跌、周度跌幅约 3.9%；周五反弹约 1.0%–1.2%，4,000 支撑重新有效，正在测试 4,100–4,111 第一阻力",
       scenarios: [
         { name: "震荡上沿", probability: 45, color: "#e7b84b" },
         { name: "再度下探", probability: 25, color: "#f17878" },
@@ -201,15 +223,24 @@
       ],
       factors: [
         { label: "5月 PCE 同比 4.1% / 核心 3.4%", impact: "利率偏空", color: "#f17878" },
-        { label: "7月维持利率71.2% / 9月加息约63%", impact: "压制中期", color: "#f17878" },
-        { label: "DXY 101.23 / 10Y 约 4.367%", impact: "仍偏利空", color: "#f17878" },
+        { label: "9月加息概率约 63%，仍偏紧", impact: "压制中期", color: "#f17878" },
+        { label: "DXY 约 101.35（13个月高）/ 10Y 约 4.371%", impact: "主战场利空", color: "#f17878" },
         { label: "Q1 央行净购金约 244 吨", impact: "中长期利多", color: "#56c596" },
-        { label: "周五反弹但本周仍跌约3%", impact: "修复未确认", color: "#e7b84b" }
+        { label: "本周连续第四周下跌约 3.9%", impact: "修复未确认", color: "#e7b84b" }
       ],
       support: "4,000–3,980 / 3,945–3,900 / 3,850–3,750",
-      resistance: "4,100–4,108 / 4,150–4,200 / 4,250–4,300",
-      watchlist: ["美国就业数据与初请失业金", "DXY 是否突破 101.80、10年期收益率变化", "7月维持利率概率是否仍高于70%", "CFTC 持仓与黄金 ETF 流向", "中东局势、油价及避险需求", "上金所溢价与 USD/CNY", "技术位：4,100 能否突破、4,150 能否站稳"],
-      conclusion: "周五反弹使 4,000 美元支撑重新有效，但 4,100–4,150 未有效突破前，仍按震荡修复而非趋势反转处理。基准情景为 4,000–4,150 美元区间震荡；分批决策，避免把概率情景当作确定结果。"
+      resistance: "4,100–4,111 / 4,150–4,200 / 4,250–4,300",
+      watchlist: ["下周一开盘缺口与周末消息", "美国就业数据与初请失业金", "DXY 是否突破 101.80、10年期收益率是否重回 4.4% 上方", "美联储官员讲话与 Fed Rate Monitor 概率（加息约 60%）", "CFTC 净多约 11.3 万手与黄金 ETF 流向", "霍尔木兹海峡与美伊停火谈判", "技术位：4,100 能否突破、4,150 能否站稳"],
+      crossIntro: "黄金下行时资金并非简单流向比特币或原油——本表按对金价实际影响排序，追踪资金真实去向。说明：金色=被抽水的黄金自身；红=利空（资金流出压制金价）；绿=利多；黄=中性/混合。",
+      crossAssets: [
+        { name: "美元指数 DXY", value: "约 101.35", change: "52周高101.80(6/24)、13个月高位", direction: "up", impact: "★★★ 主战场：资金回流强美元，对零息黄金形成机会成本抽水", color: "#f17878" },
+        { name: "美债10Y收益率", value: "约 4.371%", change: "4.3%–4.5%高位运行", direction: "up", impact: "★★★ 主战场：4.4%附近无风险收益吸走黄金资金，机会成本上升", color: "#f17878" },
+        { name: "黄金 ETF(GLD)", value: "单日流出约29.1亿美元", change: "十年最大单日流出", direction: "down", impact: "★★ 机构获利了结再平衡，属高位获利非看空反转", color: "#e7b84b" },
+        { name: "比特币 BTC", value: "BTC/金比率约14.7", change: "与金12个月相关性-0.82", direction: "down", impact: "反证：资金未流入BTC，二者为避险vs投机对立面", color: "#56c596" },
+        { name: "原油 WTI", value: "约 71 美元", change: "4个月新低", direction: "down", impact: "非跷跷板，受强美元共同压制，未承接黄金资金", color: "#e7b84b" }
+      ],
+      crossNote: "核心结论：本轮金价下行的资金主战场是美元+美债（高息+强美元双重抽水），而非比特币或原油；BTC与金12个月相关性-0.82、原油4个月新低、美股较6月高点回落，资金未流向风险资产。真正该盯的跷跷板另一端是10Y美债收益率与美元指数，不是加密货币。",
+      conclusion: "周五反弹使 4,000 美元支撑重新有效，但本周已连续第四周下跌、周度跌幅约 3.9%，4,100–4,150 未有效突破前，仍按震荡修复而非趋势反转处理。本轮压制主战场是强美元与高美债收益率；基准情景为 4,000–4,150 美元区间震荡；分批决策，避免把概率情景当作确定结果。"
     };
     // DAILY_DATA_END
 
@@ -234,6 +265,19 @@
     $("#support").textContent = dashboardData.support;
     $("#resistance").textContent = dashboardData.resistance;
     $("#watchlist").innerHTML = dashboardData.watchlist.map(w => `<li>${w}</li>`).join("");
+    if (dashboardData.crossAssets && dashboardData.crossAssets.length) {
+      const arrowMap = { up: "▲", down: "▼", flat: "—" };
+      const toneMap = { up: "up", down: "down", flat: "" };
+      $("#crossIntro").textContent = dashboardData.crossIntro || "";
+      $("#crossGrid").innerHTML = dashboardData.crossAssets.map(a => `
+        <div class="cross-row">
+          <div class="cross-name"><i style="background:${a.color}"></i>${a.name}</div>
+          <div class="cross-value">${a.value}</div>
+          <div class="cross-change ${toneMap[a.direction] || ""}"><span class="arrow">${arrowMap[a.direction] || ""}</span>${a.change}</div>
+          <div class="cross-impact">${a.impact}</div>
+        </div>`).join("");
+      $("#crossNote").textContent = dashboardData.crossNote || "";
+    }
     $("#conclusion").textContent = dashboardData.conclusion;
 
     function drawChart() {
