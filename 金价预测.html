@@ -190,21 +190,21 @@
   <script>
     // DAILY_DATA_START — 每日自动化只需更新此对象及必要的来源说明。
     const dashboardData = {
-      reportDate: "2026年6月28日（周日）",
-      dataAsOf: "2026年6月28日 09:01（北京时间；周日休市，价格截至最近交易日 6月26日收盘/结算；现货=Investing.com 4,089.26，COMEX=GCQ6 收盘 4,096.30，上金所=上海金午盘 880.71，USD/CNY 多源交叉约 6.7982，DXY 约 101.13，10Y 约 4.372%）",
+      reportDate: "2026年6月29日（周一）",
+      dataAsOf: "2026年6月29日 09:01（北京时间；现货=Investing.com 4,062.93，COMEX=GCQ6 4,079.17，上金所=6/26 收盘 883.70，USD/CNY 6.7720，DXY 约 101.35，10Y 约 4.376%）",
       metrics: [
-        { label: "国际现货黄金", value: "4,089.26", unit: "USD/oz", change: "6/26 收 +1.53%", tone: "up", gold: true },
-        { label: "上海金交所 AU99.99", value: "880.71", unit: "CNY/g", change: "6/26 上海金午盘基准价", tone: "up" },
-        { label: "COMEX 黄金期货", value: "4,096.30", unit: "USD/oz", change: "6/26 GCQ6 收盘 +1.2%", tone: "up" },
-        { label: "美元 / 人民币", value: "6.7982", unit: "USD/CNY", change: "6/26 多源交叉", tone: "flat" }
+        { label: "国际现货黄金", value: "4,062.93", unit: "USD/oz", change: "较 6/26 收 -0.64%", tone: "down", gold: true },
+        { label: "上海金交所 AU99.99", value: "883.70", unit: "CNY/g", change: "6/26 官方收盘价", tone: "flat" },
+        { label: "COMEX 黄金期货", value: "4,079.17", unit: "USD/oz", change: "GCQ6 较 6/26 收 -0.42%", tone: "down" },
+        { label: "美元 / 人民币", value: "6.7720", unit: "USD/CNY", change: "较 6/26 收 +0.05%", tone: "flat" }
       ],
       trend: [
-        { label: "6/19", value: 4245.9, type: "actual" },
         { label: "6/22", value: 4202.7, type: "actual" },
         { label: "6/23", value: 4149.4, type: "actual" },
         { label: "6/24", value: 4008.8, type: "actual" },
         { label: "6/25", value: 3996.9, type: "actual" },
         { label: "6/26", value: 4078.7, type: "actual" },
+        { label: "6/29", value: 4079.2, type: "actual" },
         { label: "1周", value: 4075, low: 4000, high: 4150, type: "forecast" },
         { label: "2周", value: 4100, low: 3850, high: 4280, type: "forecast" },
         { label: "1月", value: 4100, low: 3700, high: 4300, type: "forecast" },
@@ -214,7 +214,7 @@
       midRange: "3,700–4,300 USD/oz",
       confidence: "45%",
       stance: "震荡上沿",
-      stanceNote: "本周连续第四周下跌、周度跌幅约 3%；周五反弹约 1.2%–1.5%，4,000 支撑重新有效，正在测试 4,100–4,111 第一阻力",
+      stanceNote: "上周连续第四周下跌约 3%；周一早盘小幅回落约 0.4%–0.6%，4,000 支撑仍有效，正在测试 4,100–4,101 第一阻力",
       scenarios: [
         { name: "震荡上沿", probability: 45, color: "#e7b84b" },
         { name: "再度下探", probability: 25, color: "#f17878" },
@@ -222,24 +222,24 @@
       ],
       factors: [
         { label: "5月 PCE 同比 4.1% / 核心 3.4%", impact: "利率偏空", color: "#f17878" },
-        { label: "9月加息概率约 63%，仍偏紧", impact: "压制中期", color: "#f17878" },
-        { label: "DXY 约 101.13（13个月高）/ 10Y 约 4.372%", impact: "主战场利空", color: "#f17878" },
+        { label: "9月加息概率约 59%–63%，仍偏紧", impact: "压制中期", color: "#f17878" },
+        { label: "DXY 约 101.35（13个月高）/ 10Y 约 4.376%", impact: "主战场利空", color: "#f17878" },
         { label: "Q1 央行净购金约 244 吨", impact: "中长期利多", color: "#56c596" },
-        { label: "本周连续第四周下跌约 3%", impact: "修复未确认", color: "#e7b84b" }
+        { label: "周一早盘回落，修复未确认", impact: "震荡观望", color: "#e7b84b" }
       ],
       support: "4,000–3,980 / 3,945–3,900 / 3,850–3,750",
-      resistance: "4,100–4,111 / 4,150–4,200 / 4,250–4,300",
-      watchlist: ["下周一开盘缺口与周末消息", "美国就业数据与初请失业金", "DXY 是否突破 101.80、10年期收益率是否重回 4.4% 上方", "美联储官员讲话与 Fed Rate Monitor 概率（加息约 63%）", "CFTC 净多约 11.4 万手与黄金 ETF 流向", "霍尔木兹海峡与美伊停火谈判", "技术位：4,100 能否突破、4,150 能否站稳"],
+      resistance: "4,100–4,101 / 4,150–4,200 / 4,250–4,300",
+      watchlist: ["美国就业数据（JOLTS 6/30、非农 7/3）", "DXY 是否突破 101.80、10年期收益率是否重回 4.4% 上方", "美联储官员讲话与 Fed Rate Monitor 概率（7月维持约 69%）", "CFTC 净多约 11.4 万手与黄金 ETF 流向", "中东局势与 WTI 约 69.86 美元", "上金所周一早盘成交与 USD/CNY", "技术位：4,100 能否突破、4,150 能否站稳"],
       crossIntro: "黄金下行时资金并非简单流向比特币或原油——本表按对金价实际影响排序，追踪资金真实去向。说明：金色=被抽水的黄金自身；红=利空（资金流出压制金价）；绿=利多；黄=中性/混合。",
       crossAssets: [
-        { name: "美元指数 DXY", value: "约 101.13", change: "52周高101.80(6/24)、13个月高位", direction: "up", impact: "★★★ 主战场：资金回流强美元，对零息黄金形成机会成本抽水", color: "#f17878" },
-        { name: "美债10Y收益率", value: "约 4.372%", change: "4.3%–4.5%高位运行", direction: "up", impact: "★★★ 主战场：4.4%附近无风险收益吸走黄金资金，机会成本上升", color: "#f17878" },
+        { name: "美元指数 DXY", value: "约 101.35", change: "52周高101.80(6/24)、13个月高位", direction: "up", impact: "★★★ 主战场：资金回流强美元，对零息黄金形成机会成本抽水", color: "#f17878" },
+        { name: "美债10Y收益率", value: "约 4.376%", change: "4.3%–4.5%高位运行", direction: "up", impact: "★★★ 主战场：4.4%附近无风险收益吸走黄金资金，机会成本上升", color: "#f17878" },
         { name: "黄金 ETF(GLD)", value: "5月流出约20亿美元", change: "持仓降至4121吨", direction: "down", impact: "★★ 边际资金偏谨慎，尚未恢复趋势性流入", color: "#e7b84b" },
-        { name: "比特币 BTC", value: "BTC/金比率约14.7", change: "与金12个月相关性-0.82", direction: "down", impact: "反证：资金未流入BTC，二者为避险vs投机对立面", color: "#56c596" },
-        { name: "原油 WTI", value: "约 69.23 美元", change: "周五跌约3.7%", direction: "down", impact: "非跷跷板，受强美元共同压制，未承接黄金资金", color: "#e7b84b" }
+        { name: "比特币 BTC", value: "跌破6万美元", change: "ETF流出+强美元压制", direction: "down", impact: "反证：资金未流入BTC，二者为避险vs投机对立面", color: "#56c596" },
+        { name: "原油 WTI", value: "约 69.86 美元", change: "周一涨约0.9%", direction: "up", impact: "非跷跷板，受强美元共同压制，未承接黄金资金", color: "#e7b84b" }
       ],
-      crossNote: "核心结论：本轮金价下行的资金主战场是美元+美债（高息+强美元双重抽水），而非比特币或原油；BTC与金12个月相关性-0.82、原油回落、美股较6月高点回落，资金未流向风险资产。真正该盯的跷跷板另一端是10Y美债收益率与美元指数，不是加密货币。",
-      conclusion: "周五反弹使 4,000 美元支撑重新有效，但本周已连续第四周下跌、周度跌幅约 3%，4,100–4,150 未有效突破前，仍按震荡修复而非趋势反转处理。本轮压制主战场是强美元与高美债收益率；基准情景为 4,000–4,150 美元区间震荡；分批决策，避免把概率情景当作确定结果。"
+      crossNote: "核心结论：本轮金价下行的资金主战场是美元+美债（高息+强美元双重抽水），而非比特币或原油；BTC跌破6万、原油震荡、美股分化，资金未流向风险资产。真正该盯的跷跷板另一端是10Y美债收益率与美元指数，不是加密货币。",
+      conclusion: "周一早盘小幅回落不改 4,000 美元支撑有效性，但 4,100–4,150 未有效突破前，仍按震荡修复而非趋势反转处理。本轮压制主战场是强美元与高美债收益率；基准情景为 4,000–4,150 美元区间震荡；分批决策，避免把概率情景当作确定结果。"
     };
     // DAILY_DATA_END
 
