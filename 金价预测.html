@@ -190,13 +190,13 @@
   <script>
     // DAILY_DATA_START — 每日自动化只需更新此对象及必要的来源说明。
     const dashboardData = {
-      reportDate: "2026年7月4日（周六）",
-      dataAsOf: "2026年7月4日 09:01（北京时间；现货=gold-api 4,176.10，COMEX=7/2 结算 4,112.70，上金所=7/3 收盘 910.98，USD/CNY 6.79，DXY 估算 100.84，10Y=FRED 7/1 4.48%）",
+      reportDate: "2026年7月5日（周日）",
+      dataAsOf: "2026年7月5日 20:28（北京时间；现货=gold-api 4,176.10 / Kitco 4,174-4,176，COMEX=7/2 结算 4,112.70，上金所=7/3 收盘 910.98，USD/CNY 约6.79，DXY=TE 100.88，10Y=TE 7/2 4.49%）",
       metrics: [
-        { label: "国际现货黄金", value: "4,176.10", unit: "USD/oz", change: "周末窄幅，较7/2结算+1.54%", tone: "up", gold: true },
-        { label: "上海金交所 AU99.99", value: "910.98", unit: "CNY/g", change: "7/3 官方收盘 +2.70%", tone: "up" },
-        { label: "COMEX 黄金期货", value: "4,112.70", unit: "USD/oz", change: "7/2 结算价（7/3假日无正常交易）", tone: "flat" },
-        { label: "美元 / 人民币", value: "6.79", unit: "USD/CNY", change: "7/4 参考价，人民币稳中偏强", tone: "flat" }
+        { label: "国际现货黄金", value: "4,174-4,176", unit: "USD/oz", change: "周涨约2%，终结四周连跌；日内4,120-4,196", tone: "up", gold: true },
+        { label: "上海金交所 AU99.99", value: "910.98", unit: "CNY/g", change: "7/3 官方收盘 +2.70%，盘中高915.70", tone: "up" },
+        { label: "COMEX 黄金期货", value: "4,112.70", unit: "USD/oz", change: "7/2 结算价（7/3假日/周末无正常交易）", tone: "flat" },
+        { label: "美元 / 人民币", value: "6.79", unit: "USD/CNY", change: "7/5 参考价，人民币稳中偏强", tone: "flat" }
       ],
       trend: [
         { label: "6/25", value: 4030.5, type: "actual" },
@@ -205,41 +205,41 @@
         { label: "7/1", value: 4068.3, type: "actual" },
         { label: "7/2", value: 4112.7, type: "actual" },
         { label: "7/3*", value: 4185.9, type: "actual" },
-        { label: "1周", value: 4150, low: 4050, high: 4250, type: "forecast" },
-        { label: "2周", value: 4150, low: 3900, high: 4350, type: "forecast" },
-        { label: "1月", value: 4200, low: 3800, high: 4500, type: "forecast" },
+        { label: "1周", value: 4150, low: 4080, high: 4280, type: "forecast" },
+        { label: "2周", value: 4180, low: 4000, high: 4350, type: "forecast" },
+        { label: "1月", value: 4200, low: 3950, high: 4400, type: "forecast" },
         { label: "3月", value: 4200, low: 3600, high: 4700, type: "forecast" }
       ],
-      shortRange: "4,050–4,250 USD/oz",
+      shortRange: "4,080–4,280 USD/oz",
       midRange: "4,000–4,400 USD/oz",
       confidence: "45%",
-      stance: "震荡修复",
-      stanceNote: "弱就业推动金价从 4,000 反弹至 4,176；Au99.99 跳涨至 910.98 确认反弹；下周一美国正常交易验证",
+      stance: "震荡偏强",
+      stanceNote: "6月非农+57K（预期110K）压低加息概率至~50%，美元周跌（4月来最大）推动金价站上4,174；Au99.99 站上910确认；62美元价差待周一验证",
       scenarios: [
-        { name: "震荡修复", probability: 45, color: "#e7b84b" },
-        { name: "继续反弹", probability: 30, color: "#56c596" },
-        { name: "再度回落", probability: 25, color: "#f17878" }
+        { name: "震荡偏强", probability: 45, color: "#e7b84b" },
+        { name: "继续上攻", probability: 30, color: "#56c596" },
+        { name: "回调确认", probability: 25, color: "#f17878" }
       ],
       factors: [
-        { label: "6月非农 +57K（远逊预期）", impact: "利多：降低加息紧迫性", color: "#56c596" },
-        { label: "DXY 约 100.84（从101+回落）", impact: "利多：美元走弱提升购买力", color: "#56c596" },
-        { label: "10Y 收益率 4.48%（仍处高位）", impact: "偏空：压制零息黄金估值", color: "#f17878" },
-        { label: "Q1 央行净购金约 244 吨", impact: "中长期利多", color: "#56c596" },
-        { label: "Au99.99 7/3 跳涨至 910.98", impact: "利多：国内确认反弹有效", color: "#56c596" }
+        { label: "6月非农 +57K（远逊预期 110K）", impact: "利多：9月加息概率从67%降至~50%", color: "#56c596" },
+        { label: "DXY 100.88（本周录4月来最大周跌幅）", impact: "利多：美元走弱提升购买力", color: "#56c596" },
+        { label: "10Y 收益率 4.49%（仍处高位）", impact: "偏空：压制零息黄金估值", color: "#f17878" },
+        { label: "Q1 央行净购金244吨；5月净增41吨", impact: "中长期利多", color: "#56c596" },
+        { label: "Au99.99 7/3 收盘 910.98 (+2.70%)", impact: "利多：国内率先确认反弹有效", color: "#56c596" }
       ],
-      support: "4,120–4,080 / 4,050–4,000 / 3,950–3,900",
+      support: "4,120–4,080 / 4,050–4,020 / 3,950–3,900",
       resistance: "4,200–4,250 / 4,300–4,350 / 4,450–4,500",
-      watchlist: ["7/6 美国市场恢复正常交易——验证假日盘涨幅", "DXY 能否持续低于 100.8", "10Y 收益率是否跌破 4.40%", "6月 CPI（7/14）发布前的预期变化", "美联储官员讲话与 7/28-29 FOMC 定价", "WGC/ETF 6月流向数据", "上金所 Au99.99 持稳 910 还是回落"],
-      crossIntro: "黄金反弹驱动力跟踪——弱美元是主要推动力，ETF 和央行购金为慢变量。说明：绿色=利多驱动；红色=压制因素；金色=中性/待确认。",
+      watchlist: ["7/6 美国市场恢复正常交易——62美元价差验证假日盘涨幅", "DXY 能否持续低于 100.9；TE模型Q3预测100.40", "10Y 收益率是否跌破 4.40%（TE模型Q3预测4.43%）", "6月 CPI（7/14）发布前预期变化", "美联储官员讲话与 7/28-29 FOMC 定价", "WGC/ETF 6月流向数据", "上金所 Au99.99 持稳 910 还是回落"],
+      crossIntro: "黄金反弹驱动力跟踪——弱美元（本周4月来最大周跌幅）是反弹核心驱动力。说明：绿色=利多驱动；红色=压制因素；金色=中性/待确认。",
       crossAssets: [
-        { name: "美元指数 DXY", value: "约 100.84", change: "从101+回落，月内仍偏强", direction: "down", impact: "★★★ 主驱动：弱美元提升非美元买家购买力，反弹核心变量", color: "#56c596" },
-        { name: "美债10Y收益率", value: "4.48% (7/1)", change: "美国假日无新数据", direction: "flat", impact: "★★ 高位收益率仍压制，需跌破4.40%才真正利好", color: "#f17878" },
+        { name: "美元指数 DXY", value: "100.88 (7/3)", change: "本周4月来最大周跌幅", direction: "down", impact: "★★★ 主驱动：弱美元提升非美元买家购买力，反弹核心变量", color: "#56c596" },
+        { name: "美债10Y收益率", value: "4.49% (7/2)", change: "弱就业后一度回落至4.46%", direction: "flat", impact: "★★ 高位收益率仍压制，Q3模型预测4.43%", color: "#f17878" },
         { name: "黄金 ETF(GLD)", value: "5月流出约20亿美元", change: "6月完整数据待发布", direction: "flat", impact: "★★ 尚未确认回流，是反弹可持续性的关键验证", color: "#e7b84b" },
-        { name: "Au99.99 上海金", value: "910.98 元/克", change: "7/3 +2.70% 跳涨", direction: "up", impact: "★★ 国内资金已确认国际盘反弹，信心强于外盘", color: "#56c596" },
+        { name: "Au99.99 上海金", value: "910.98 元/克", change: "7/3 +2.70% 跳涨，盘中高915.70", direction: "up", impact: "★★ 国内资金已确认国际盘反弹，910元/克已与前周国际折算价一致", color: "#56c596" },
         { name: "USD/CNY", value: "6.79", change: "人民币稳中偏强", direction: "down", impact: "汇率影响中性：抵消部分美元计价涨幅", color: "#e7b84b" }
       ],
-      crossNote: "核心结论：本轮反弹的主要驱动力是弱美元+弱非农。Au99.99 跳涨 2.70% 至 910.98 元/克，证明国内资金已充分参与。下一步验证关键：美国正常交易后 COMEX 能否站稳 4,120；10Y 收益率能否跌至 4.40% 下方；及6月 ETF 数据是否转为净流入。",
-      conclusion: "7月初的反弹使金价从 4,000 下方回到 4,176，国内 Au99.99 同步跟涨至 910.98 元/克确认反弹有效。但 7月3日为美国假日，7月6日正常交易才是试金石。基准判断为 4,050–4,250 震荡修复 —— 若守住 4,120 且 DXY 持续低于 100.8，则 4,200–4,250 可期；否则仍需防范 4,080 下方的回调。"
+      crossNote: "核心结论：本周弱非农压低加息概率、推动美元录得4月来最大周跌幅，是黄金从4,068反弹至4,174（周涨~2%）的核心驱动。Au99.99 跳涨至 910.98 元/克证明国内资金已全面参与。下周一正常交易是关键验证——COMEX结算价4,112.7与周末现货4,174之间的62美元价差是检验假日涨幅成色的核心指标。",
+      conclusion: "弱非农把黄金从四周连跌中拉回，周涨~2%站上4,174，国内Au99.99率先站上910元/克确认反弹。但62美元的COMEX与周末现货价差意味着周一正常交易才是试金石——守住4,120且DXY继续低于100.9，则4,200-4,250可期；否则仍需防范回调至4,080下方。"
     };
     // DAILY_DATA_END
 
